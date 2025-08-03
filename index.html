@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuya Power Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .dashboard-container {
+            flex-grow: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .time-container {
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .graph-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .graph-section h3 {
+            font-size: 1.8rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .graph-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 600px;
+            width: 100%;
+            max-width: 100%;
+            background-color: #fafafa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 0; /* Reduced padding */
+            background-color: #4CAF50;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem; /* Smaller font size */
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Tuya Power Dashboard</h1>
+    </header>
+
+    <div class="dashboard-container">
+
+        <div class="graph-section">
+            <h3>Current (Amps)</h3>
+            <div class="graph-container">
+                {{ graph_html_current|safe }}
+            </div>
+        </div>
+
+        <div class="graph-section">
+            <h3>Voltage (Volts)</h3>
+            <div class="graph-container">
+                {{ graph_html_voltage|safe }}
+            </div>
+        </div>
+
+        <div class="graph-section">
+            <h3>Watt (Watts)</h3>
+            <div class="graph-container">
+                {{ graph_html_watt|safe }}
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by Tuya | All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>
